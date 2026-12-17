@@ -63,3 +63,21 @@ source $ZSH/oh-my-zsh.sh
 
 # Added by Antigravity
 export PATH="/Users/thxph/.antigravity/antigravity/bin:$PATH"
+
+# Use the Keychain token "gh-thxph" for gh in repos under ~/src/thxph, and the saved login elsewhere.
+# Worktrees count as part of their main repo. An existing GH_TOKEN always wins.
+if [[ $OSTYPE == darwin* ]]; then
+  gh() {
+    local repo token
+    repo=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || repo=$PWD
+    # gh refuses to change saved logins while GH_TOKEN is set.
+    if [[ -n $GH_TOKEN || $repo/ != $HOME/src/thxph/* ]] ||
+       [[ $1 == auth && $2 == (login|logout|refresh|switch) ]]; then
+      command gh "$@"
+      return
+    fi
+    # Stop if the lookup fails: gh would treat an empty token as unset and use the saved login.
+    token=$(security find-generic-password -s gh-thxph -w) || return
+    GH_TOKEN=$token command gh "$@"
+  }
+fi
