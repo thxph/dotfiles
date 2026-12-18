@@ -105,4 +105,6 @@ This is a comprehensive dotfiles repository for Unix-like systems (Linux and mac
 - Backup directory for vim: `~/.vimbackup/`
 - Custom Oh-My-Zsh configurations override default settings
 - Platform-specific configurations are handled dynamically
-- Local zsh overrides can be added to `~/.zshrc-tlocal`
+- Local zsh overrides can be added to `~/.zshrc-tlocal`, which only interactive shells read
+- Local environment settings, such as `PATH` entries that scripts also need, can be added to `~/.zshenv-tlocal`
+- Keep user-specific paths out of tracked files: use `$HOME`, or put the setting in one of the local files above

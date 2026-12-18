@@ -81,6 +81,6 @@ if [ -f "$HOME/.cargo/env" ]; then
     . "$HOME/.cargo/env"
 fi
 
-if [[ -d $HOME/src/thxph/flutter/bin ]]; then
-    export PATH="$HOME/src/thxph/flutter/bin:$PATH"
+if [ -f $HOME/.zshenv-tlocal ]; then
+    source $HOME/.zshenv-tlocal
 fi
