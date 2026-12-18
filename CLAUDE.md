@@ -59,7 +59,6 @@ This is a comprehensive dotfiles repository for Unix-like systems (Linux and mac
    - Java: jenv integration when available
    - Rust: Cargo environment loaded when available
    - ASDF: Version manager integration
-   - Flutter: PATH configuration
 
 ### Directory Structure
 - Root level: Primary dotfiles (direct symlinks to `~/.*`)
