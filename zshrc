@@ -62,7 +62,7 @@ source $ZSH/oh-my-zsh.sh
 #[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # Added by Antigravity
-export PATH="/Users/thxph/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 
 # gh uses the Keychain token "gh-<owner>", where <owner> is the GitHub owner in the repo's origin URL.
 # If that item does not exist, gh uses its saved token. An existing GH_TOKEN always wins.
