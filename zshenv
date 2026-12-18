@@ -81,4 +81,6 @@ if [ -f "$HOME/.cargo/env" ]; then
     . "$HOME/.cargo/env"
 fi
 
-export PATH="/Users/thxph/src/thxph/flutter/bin:$PATH"
+if [[ -d $HOME/src/thxph/flutter/bin ]]; then
+    export PATH="$HOME/src/thxph/flutter/bin:$PATH"
+fi
